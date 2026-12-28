@@ -271,3 +271,8 @@ dialog{border-radius:6px;border:0;box-shadow:0 30px 80px -20px #000a}dialog::bac
 .top{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;padding-block:7px}.top .brand{flex:none;gap:0}.top .brand img{height:76px;width:auto;max-width:none}
 @media(min-width:1241px) and (max-width:1480px){.top .brand img{height:68px}}
 @media(max-width:800px){.top{padding-block:5px}.top .brand img{height:58px}}@media(max-width:360px){.top .brand img{height:48px}}
+.diff{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px}.diff li{border-top:3px solid var(--orange);padding-top:16px;display:flex;flex-direction:column}.diff p{margin-top:8px}.diff li>p:last-child{margin-top:auto;padding-top:10px}
+@media(max-width:1000px){.diff{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.diff{grid-template-columns:1fr;gap:26px}}
+.plates h3{margin-top:14px}
+.ni img{background:#fff;border-radius:var(--r);padding:28px;box-sizing:border-box}
+@media(min-width:801px){.glance dl:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}}

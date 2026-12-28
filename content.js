@@ -1,6 +1,6 @@
 /* Everything the school changes most often. The website manager (manage.html) writes this file. */
 window.ESHA_DATA={
- "social": {"instagram": "", "facebook": ""},
+ "social": {"instagram": "https://www.instagram.com/esha_school_of_knowledge_/", "facebook": ""},
  "notices": [],
  "fees": {"year": "2026-27", "rows": [["Nursery","",""],["LKG","",""],["UKG","",""],["Class 1","",""],["Class 2","",""],["Class 3","",""],["Class 4","",""],["Class 5","",""],["Class 6","",""],["Class 7","",""],["Class 8","",""],["Class 9","",""],["Class 10","",""]]},
  "people": {"society": [], "advisors": []},
