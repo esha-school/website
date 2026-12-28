@@ -9,7 +9,7 @@ const L=(en,t)=>te?t:en;
 const setLang=v=>{te=v;document.documentElement.lang=te?'te':'en';
  $$('[data-te]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=te?e.dataset.te:e.dataset.en});
  $$('.lang').forEach(b=>{b.textContent=te?'English':'తెలుగు';b.lang=te?'en':'te'});
- store.set('esha-lang',te?'te':'en');msg();days();hw();today();quiz();table();hear();const i=$('#e-msg');if(i)i.textContent=''};
+ store.set('esha-lang',te?'te':'en');msg();days();cal();hw();today();quiz();table();hear();const i=$('#e-msg');if(i)i.textContent=''};
 
 /* photos and films */
 const dlg=$('#show'),tiles=$$('.tile');let cur=0;
@@ -67,6 +67,18 @@ const days=()=>{const u=$('#days');if(!u)return;const n=new Date(),t=new Date(n.
  u.replaceChildren(...r.slice(0,all?99:7).map((o,i)=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=L(o.e,o.l);s.textContent=o.x.toLocaleDateString(te?'te-IN':'en-IN',{weekday:'short',day:'numeric',month:'long',year:'numeric'})+(o.c?L(' (to be confirmed)',' (ఖరారు కావాలి)'):'');if(!i)li.className='next';li.append(b,s);return li}));
  const m=$('#days-more');m.hidden=r.length<8;m.textContent=all?L('Show fewer','తక్కువ చూపించు'):L('Show the whole year','సంవత్సరం మొత్తం చూపించు')};
 $('#days-more')?.addEventListener('click',()=>{all=!all;days()});
+/* academic calendar: the holidays above and the dates the school adds in the website manager */
+let ck='';const KN={holiday:['Holiday','సెలవు'],exam:['Exam','పరీక్ష'],ptm:['Parent meeting','తల్లిదండ్రుల సమావేశం'],event:['Event','కార్యక్రమం']};
+const calAll=()=>[...D.map(([d,e,l,c])=>({d,e,l,c,k:'holiday'})),...(window.ESHA_DATA?.calendar||[]).map(x=>({d:x.d,to:x.to,e:x.t,l:x.te||x.t,k:x.k||'event'}))].sort((a,b)=>a.d<b.d?-1:1);
+const cal=()=>{const u=$('#cal');if(!u)return;const n=new Date(),t=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(n),lo=te?'te-IN':'en-IN',mk=(g,x,c)=>{const e=document.createElement(g);if(x)e.textContent=x;if(c)e.className=c;return e};
+ const r=calAll().filter(o=>(o.to||o.d)>=t&&(!ck||o.k===ck)),M=new Map();r.forEach(o=>{const k=o.d.slice(0,7);M.set(k,[...(M.get(k)||[]),o])});
+ u.replaceChildren(...[...M].map(([m,L2])=>{const s=mk('section','','cm');s.append(mk('h2',new Date(m+'-01T00:00').toLocaleDateString(lo,{month:'long',year:'numeric'})));const ul=mk('ul','','list');L2.forEach(o=>{const li=mk('li','','cd'),a=new Date(o.d+'T00:00'),f={weekday:'short',day:'numeric',month:'short'};const w=mk('div');w.append(mk('b',L(o.e,o.l)),mk('span',a.toLocaleDateString(lo,f)+(o.to&&o.to!==o.d?' '+L('to','నుండి')+' '+new Date(o.to+'T00:00').toLocaleDateString(lo,f):'')+(o.c?L(' (to be confirmed)',' (ఖరారు కావాలి)'):'')));li.append(mk('span',a.toLocaleDateString('en-IN',{day:'numeric'}),'dn'),w,mk('span',L(...KN[o.k]),'ck '+o.k));ul.append(li)});s.append(ul);return s}));
+ if(!r.length)u.append(mk('p',L('The school office has not added these dates yet. Call 63035 75060 to ask.','ఈ తేదీలు ఆఫీసు ఇంకా చేర్చలేదు. 63035 75060 కు కాల్ చేసి అడగండి.'),'lead'))};
+$$('#cal-f button').forEach(b=>b.onclick=()=>{ck=b.dataset.k;$$('#cal-f button').forEach(x=>x.setAttribute('aria-pressed',x===b));cal()});
+$('#cal-print')?.addEventListener('click',()=>print());
+$('#cal-ics')?.addEventListener('click',()=>{const z=d=>d.replaceAll('-',''),nx=d=>{const x=new Date(d+'T00:00Z');x.setUTCDate(x.getUTCDate()+1);return x.toISOString().slice(0,10)},q=x=>x.replace(/([,;\\])/g,'\\$1');
+ const t='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ESHA School//Academic calendar//EN\r\nX-WR-CALNAME:ESHA School\r\n'+calAll().map((o,i)=>`BEGIN:VEVENT\r\nUID:${o.d}-${i}@eshaschools.com\r\nDTSTAMP:20261228T000000Z\r\nDTSTART;VALUE=DATE:${z(o.d)}\r\nDTEND;VALUE=DATE:${z(nx(o.to||o.d))}\r\nSUMMARY:${q(o.e+(o.c?' (to be confirmed)':''))}\r\nEND:VEVENT\r\n`).join('')+'END:VCALENDAR\r\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='esha-calendar.ics';a.click()});
 
 /* call-back request: goes to the same admissions sheet as the old website's form */
 const SHEET='https://script.google.com/macros/s/AKfycbxUA6gC0C7DPK94l9e-SrOHMVg_yXR4Ft6UGJ8eP89Vlc8ULPbtHvxdTdVBoNKq0mOC/exec';
