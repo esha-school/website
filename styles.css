@@ -289,3 +289,9 @@ dialog{border-radius:6px;border:0;box-shadow:0 30px 80px -20px #000a}dialog::bac
 @media(max-width:560px){.lapp{padding-block:28px 60px}.lapp .tabs button{flex:1 1 40%}}
 .lapp h2+*{margin-top:14px}.lapp .panel p+p,.lapp .panel p+.row{margin-top:12px}.lapp .stack h2+p{margin-top:0}.app-student .tools .btn,.app-staff .tools .btn{white-space:nowrap;min-height:44px;padding:8px 14px;margin:0}.app-student .tool{flex:none}
 @media(max-width:560px){.app-student .top .brand img{height:42px}.app-student .tools{gap:6px}.app-student .tools .btn,.app-student .tool{font-size:14px;padding:6px 9px}}
+
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}.fig{border:1px solid var(--hair);border-top:4px solid var(--navy);border-radius:var(--r);background:#fff;color:var(--navy);padding:20px;text-align:left;font:inherit;cursor:pointer}.fig:hover{background:#f4f6f9}.fig b{display:block;font:500 40px/1.1 var(--s);font-variant-numeric:lining-nums}.fig span{display:block;margin-top:6px}
+.lapp .tabs.sub{margin:0 0 22px}.lapp .tabs.sub button{min-height:44px;padding:8px 14px}.lapp .tabs.sub button[aria-pressed=true]{background:var(--navy);color:#fff}.req p{margin-top:8px}.req input,.req select{margin-top:12px}.req .row{margin-top:12px}.edit{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:12px;align-items:end}.edit .btn{margin:0}.aslink.nm{font-weight:700;padding:6px 0;text-align:left}
+@media(max-width:560px){.figs{grid-template-columns:minmax(0,1fr)}.fig{padding:14px 18px}.edit{grid-template-columns:minmax(0,1fr)}.edit input,.edit select{margin-top:0}}
+.lapp #pane>p+h2,.lapp [role=status]>.lead+.two{margin-top:24px}.lapp #pane>.lead+.list{margin-top:16px}
+@media(max-width:560px){.lapp .tabs{gap:6px;margin:14px 0 24px}.lapp .tabs button{min-height:44px;padding:6px 8px;font-size:15px;white-space:nowrap}}
